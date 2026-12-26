@@ -78,3 +78,18 @@ html[dir="rtl"] .status-dot{margin-right:0;margin-left:9px}
     display: block;
   }
 }
+
+/* Responsive Persian cover image */
+html[dir="rtl"] .portfolio-cover {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+html[dir="rtl"] .portfolio-cover img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
