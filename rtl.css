@@ -1,0 +1,38 @@
+/* Persian / RTL presentation */
+html[dir="rtl"] body{font-family:"Vazirmatn",sans-serif;line-height:1.9}
+html[dir="rtl"] .site-header{direction:rtl}
+html[dir="rtl"] .brand{letter-spacing:0;font-family:"Vazirmatn",sans-serif}
+html[dir="rtl"] .desktop-nav{direction:rtl}
+html[dir="rtl"] .header-actions{direction:ltr}
+html[dir="rtl"] .language-toggle{font-family:"DM Sans",sans-serif;font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:30px;padding:8px 12px}
+html[dir="rtl"] .theme-icon{margin-right:0;margin-left:6px}
+html[dir="rtl"] .hero{direction:rtl}
+html[dir="rtl"] .hero-copy,html[dir="rtl"] .section-heading,html[dir="rtl"] .about-card,html[dir="rtl"] .credential-card,html[dir="rtl"] .skill-card,html[dir="rtl"] .project-content,html[dir="rtl"] .docs-panel,html[dir="rtl"] .contact-inner>div:first-child{ text-align:right}
+html[dir="rtl"] .hero-meta{letter-spacing:0;flex-wrap:wrap}
+html[dir="rtl"] .section-heading{direction:rtl}
+html[dir="rtl"] .about-grid,html[dir="rtl"] .skills-grid,html[dir="rtl"] .project-grid{direction:rtl}
+html[dir="rtl"] .tags{direction:rtl}
+html[dir="rtl"] .doc-row{direction:rtl;text-align:right}
+html[dir="rtl"] .docs-intro{direction:rtl}
+html[dir="rtl"] .docs-intro>div:last-child{text-align:right}
+html[dir="rtl"] .process-grid{direction:rtl}
+html[dir="rtl"] .process-grid>div{border-left:0;border-right:1px solid var(--line);text-align:right}
+html[dir="rtl"] .contact-inner{direction:rtl}
+html[dir="rtl"] .contact-links{text-align:right}
+html[dir="rtl"] .contact-links a{direction:ltr}
+html[dir="rtl"] .site-footer{direction:rtl}
+html[dir="rtl"] .portfolio-cover{direction:ltr}
+html[dir="rtl"] .project-art{direction:ltr}
+html[dir="rtl"] .eyebrow{letter-spacing:0;font-family:"Vazirmatn",sans-serif}
+html[dir="rtl"] .card-kicker,html[dir="rtl"] .project-type,html[dir="rtl"] .doc-type,html[dir="rtl"] .doc-status{letter-spacing:0}
+html[dir="rtl"] .hero h1,html[dir="rtl"] .section-heading h2,html[dir="rtl"] .contact-inner h2,html[dir="rtl"] .main-about h3,html[dir="rtl"] .credential-card h3,html[dir="rtl"] .skill-card h3,html[dir="rtl"] .project-content h3,html[dir="rtl"] .docs-intro h3,html[dir="rtl"] .process-grid h3{font-family:"Vazirmatn",sans-serif;letter-spacing:0}
+html[dir="rtl"] .hero-intro,html[dir="rtl"] .section-lead,html[dir="rtl"] .main-about p,html[dir="rtl"] .skill-card p,html[dir="rtl"] .project-content p{line-height:2}
+html[dir="rtl"] .status-dot{margin-right:0;margin-left:9px}
+@media(max-width:900px){html[dir="rtl"] .desktop-nav{right:24px;left:24px}}
+@media(max-width:640px){
+ html[dir="rtl"] .portfolio-cover{direction:ltr}
+ html[dir="rtl"] .hero-meta{align-items:flex-start}
+ html[dir="rtl"] .doc-row{grid-template-columns:1fr;gap:6px}
+ html[dir="rtl"] .contact-inner{align-items:stretch}
+ html[dir="rtl"] .site-footer{align-items:flex-start}
+}
