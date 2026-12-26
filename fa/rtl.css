@@ -36,3 +36,35 @@ html[dir="rtl"] .status-dot{margin-right:0;margin-left:9px}
  html[dir="rtl"] .contact-inner{align-items:stretch}
  html[dir="rtl"] .site-footer{align-items:flex-start}
 }
+
+/* Improve Persian mobile sizing */
+@media (max-width: 680px) {
+  html[dir="rtl"] {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  html[dir="rtl"] body {
+    font-size: 14px;
+  }
+
+  html[dir="rtl"] .hero h1 {
+    font-size: 38px;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  html[dir="rtl"] .section-heading h2 {
+    font-size: 30px;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  html[dir="rtl"] .contact-inner h2 {
+    font-size: 34px;
+  }
+
+  html[dir="rtl"] .hero-intro {
+    font-size: 13px;
+  }
+}
