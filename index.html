@@ -10,6 +10,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .portfolio-cover{width:min(1400px,calc(100% - 48px));margin:26px auto 0;overflow:hidden;border-radius:20px;border:1px solid rgba(120,160,210,.22);box-shadow:0 16px 42px rgba(0,0,0,.16);line-height:0}
+    .portfolio-cover img{display:block;width:100%;height:auto;max-height:350px;object-fit:cover;object-position:center}
+    .hero-identity{display:flex;align-items:center;gap:14px;margin:22px 0}
+    .hero-identity .hero-intro{margin:0}
+    .profile-avatar{flex:0 0 54px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:800 17px/1 'Manrope',sans-serif;letter-spacing:.04em;color:#fff;background:linear-gradient(135deg,#0878d1,#12335f);border:3px solid rgba(255,255,255,.8);box-shadow:0 4px 16px rgba(0,0,0,.2)}
+    @media(max-width:640px){.portfolio-cover{width:calc(100% - 28px);margin-top:14px;border-radius:12px}.hero-identity{align-items:flex-start;gap:10px}.profile-avatar{flex-basis:44px;width:44px;height:44px;font-size:14px}}
+  </style>
+
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -25,11 +35,12 @@
   </header>
 
   <main>
+    <div class="portfolio-cover" role="img" aria-label="Cyber Security Analyst and Networking portfolio cover"><img src="assets/portfolio-cover.webp" alt="Cyber Security Analyst | Networking — qualifications and technical skills"></div>
     <section class="hero section-shell" id="home">
       <div class="hero-copy">
         <div class="eyebrow"><span class="status-dot"></span> CYBER SECURITY &amp; IT INFRASTRUCTURE</div>
         <h1>Building practical skills.<br><span>Strengthening digital</span><br>environments.</h1>
-        <p class="hero-intro">I'm <strong>Mohammad Arif</strong>, an Advanced Diploma of Cyber Security graduate with a practical interest in network security, identity and access management, infrastructure, and security monitoring.</p>
+        <div class="hero-identity"><span class="profile-avatar" aria-label="Mohammad Arif initials">MA</span><p class="hero-intro">I'm <strong>Mohammad Arif</strong>, a Cyber Security professional focused on IT infrastructure, Microsoft technologies, networking and security operations.</p></div>
         <div class="hero-actions">
           <a class="button button-primary" href="#projects">Explore my work <span>↗</span></a>
           <a class="button button-secondary" href="#contact">Get in touch</a>
@@ -55,7 +66,7 @@
     <section class="section-shell section-block" id="about">
       <div class="section-heading"><div><div class="eyebrow">01 / ABOUT</div><h2>A practical approach<br>to cyber security.</h2></div><p class="section-lead">A place to present my learning, technical work, project evidence and continued professional development.</p></div>
       <div class="about-grid">
-        <article class="about-card main-about"><div class="card-kicker">PROFILE</div><h3>Curious by nature.<br>Practical by approach.</h3><p>I have completed an Advanced Diploma of Cyber Security. My interests include understanding how networks and systems work, applying security controls, documenting implementations, and improving the resilience of IT environments.</p><p>This portfolio brings together selected practical work and supporting documentation. Each project will describe its purpose, technologies, implementation approach, and evidence.</p></article>
+        <article class="about-card main-about"><div class="card-kicker">PROFILE</div><h3>Cyber Security &amp; IT Infrastructure</h3><p>I am a Cyber Security professional with a strong foundation in IT infrastructure, Microsoft technologies, networking, and cybersecurity, supported by hands-on experience gained through practical technical projects and cyber security labs.</p><p>Having successfully completed an Advanced Diploma of Cyber Security and a Certificate IV in Cyber Security, I have developed practical skills in Windows Server administration, Active Directory, Microsoft 365, network configuration, virtualization, cloud technologies, and security operations. My experience includes configuring enterprise environments, performing vulnerability assessments, conducting penetration testing activities, analysing network traffic, and implementing security controls across lab-based environments.</p></article>
         <article class="credential-card"><div class="credential-icon">✦</div><div class="card-kicker">QUALIFICATION</div><h3>Advanced Diploma</h3><p>Cyber Security</p><span class="credential-line"></span><small>Completed</small></article>
       </div>
     </section>
