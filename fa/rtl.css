@@ -93,3 +93,24 @@ html[dir="rtl"] .portfolio-cover img {
   height: auto;
   object-fit: contain;
 }
+
+/* Fix Persian cover image on mobile */
+@media screen and (max-width: 640px) {
+  html[dir="rtl"] .portfolio-cover {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    overflow: visible !important;
+  }
+
+  html[dir="rtl"] .portfolio-cover img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+}
