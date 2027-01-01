@@ -13,11 +13,23 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
+<header class="site-header">
+
+  <!-- Existing cover image at the top -->
+  <a class="cover-header" href="#home">
+    <img
+      src="https://adabicybernet-cloud.github.io/portfolio-cover.webp"
+      alt="Arif Adabi Cyber Security Portfolio">
+  </a>
+
+  <!-- Existing navigation and controls -->
+  <div class="header-navigation">
+
     <a class="brand" href="#home" aria-label="Arif Adabi home">
       <span class="brand-mark">AA</span>
       <span class="brand-name">ARIF ADABI</span>
     </a>
+
     <nav class="nav" id="mainNav" aria-label="Main navigation">
       <a href="#about" data-en="About" data-fa="درباره من">About</a>
       <a href="#skills" data-en="Skills" data-fa="مهارت‌ها">Skills</a>
@@ -25,14 +37,20 @@
       <a href="#documentation" data-en="Documentation" data-fa="مستندات">Documentation</a>
       <a href="#contact" data-en="Contact" data-fa="تماس">Contact</a>
     </nav>
+
     <div class="header-actions">
       <button class="control language-control" id="languageToggle" type="button" aria-label="Switch language">فارسی</button>
+
       <button class="control theme-control" id="themeToggle" type="button" aria-label="Switch colour theme">
-        <span class="theme-symbol" aria-hidden="true">☼</span><span class="theme-text" data-en="Light" data-fa="روشن">Light</span>
+        <span class="theme-symbol" aria-hidden="true">☼</span>
+        <span class="theme-text" data-en="Light" data-fa="روشن">Light</span>
       </button>
+
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
     </div>
-  </header>
+
+  </div>
+</header>
 
   <main>
     <section class="hero section" id="home">
