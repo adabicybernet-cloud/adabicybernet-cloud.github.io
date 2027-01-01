@@ -54,3 +54,52 @@
   setTheme(theme);
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
+// GoodCorp access request - Supabase
+const goodcorpForm = document.getElementById("goodcorp-access-form");
+
+if (goodcorpForm) {
+  goodcorpForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const submitButton = goodcorpForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+
+    const formData = new FormData(goodcorpForm);
+
+    const requestData = {
+      full_name: formData.get("full_name").trim(),
+      email: formData.get("email").trim(),
+      reason: formData.get("reason").trim(),
+      document_requested: formData.get("document_requested")
+    };
+
+    try {
+      const response = await fetch(
+        "https://grhulfqbtlcjrtamlqbi.supabase.co/rest/v1/access_requests",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": "sb_publishable_i4RReDQnK_ZDQ8KEStjabA_wQNypJtn",
+            "Authorization": "sb_publishable_i4RReDQnK_ZDQ8KEStjabA_wQNypJtn",
+            "Prefer": "return=minimal"
+          },
+          body: JSON.stringify(requestData)
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(await response.text());
+      }
+
+      alert("Your access request has been submitted successfully.");
+      goodcorpForm.reset();
+
+    } catch (error) {
+      console.error("Access request error:", error);
+      alert("Unable to submit your request. Please try again.");
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+}
