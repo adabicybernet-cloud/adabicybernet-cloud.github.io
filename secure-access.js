@@ -2,7 +2,6 @@
 (() => {
   const SUPABASE_URL = "https://grhulfqbtlcjrtamlqbi.supabase.co";
 
-  // Replace this placeholder with your existing publishable key.
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_i4RReDQnK_ZDQ8KEStjabA_wQNypJtn";
 
   const client = window.supabase.createClient(
@@ -18,8 +17,31 @@
 
   if (!form || !message || !downloadButton) return;
 
+  downloadButton.hidden = true;
+
   function showMessage(text) {
     message.textContent = text;
+  }
+
+  async function checkApproval(documentRequested) {
+    const { data, error } = await client.functions.invoke(
+      "secure-document-download",
+      {
+        body: {
+          document_requested: documentRequested
+        }
+      }
+    );
+
+    if (error) throw error;
+
+    if (!data || !data.success || !data.download_url) {
+      throw new Error(
+        data?.error || "No approved request found for this document."
+      );
+    }
+
+    return true;
   }
 
   form.addEventListener("submit", async (event) => {
@@ -45,7 +67,7 @@
       if (error) throw error;
 
       showMessage(
-        "Verification email sent. Open the email and click its verification link. Return to this website afterwards."
+        "Verification email sent. Open the email and click its sign-in link. Return to this website afterwards."
       );
 
     } catch (error) {
@@ -55,19 +77,33 @@
   });
 
   async function checkSession() {
-    const { data, error } = await client.auth.getSession();
+    downloadButton.hidden = true;
 
-    if (error) {
-      showMessage("Unable to check your sign-in status.");
-      return;
-    }
+    try {
+      const { data, error } = await client.auth.getSession();
 
-    const documentRequested = localStorage.getItem(storageKey);
+      if (error) throw error;
 
-    if (data.session && documentRequested) {
+      const documentRequested = localStorage.getItem(storageKey);
+
+      if (!data.session || !documentRequested) {
+        return;
+      }
+
+      showMessage("Checking your document approval...");
+
+      await checkApproval(documentRequested);
+
       downloadButton.hidden = false;
       showMessage(
-        "You are signed in. Your document request will be checked when you download."
+        "Your email is verified and your document access is approved."
+      );
+
+    } catch (error) {
+      console.error("Approval check:", error);
+      downloadButton.hidden = true;
+      showMessage(
+        "No approved access was found for this document. Please contact the administrator if you believe this is incorrect."
       );
     }
   }
@@ -75,6 +111,7 @@
   downloadButton.addEventListener("click", async () => {
     try {
       downloadButton.disabled = true;
+      downloadButton.hidden = true;
       showMessage("Checking your approval...");
 
       const documentRequested = localStorage.getItem(storageKey);
@@ -93,8 +130,11 @@
       );
 
       if (error) throw error;
-      if (!data || !data.download_url) {
-        throw new Error(data?.error || "Download link unavailable.");
+
+      if (!data || !data.success || !data.download_url) {
+        throw new Error(
+          data?.error || "Download link unavailable."
+        );
       }
 
       window.location.assign(data.download_url);
@@ -104,6 +144,8 @@
       showMessage(
         error.message || "Unable to access this document. Please try again."
       );
+      downloadButton.hidden = true;
+
     } finally {
       downloadButton.disabled = false;
     }
@@ -111,4 +153,3 @@
 
   checkSession();
 })();
-
