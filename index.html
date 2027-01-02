@@ -141,6 +141,45 @@
         <article class="project-card"><div class="project-number">04 / VIRTUALISATION</div><h3 data-en="VMware vSphere Lab" data-fa="لابراتوار VMware vSphere">VMware vSphere Lab</h3><p data-en="Configured a virtualisation environment using ESXi and vCenter, with implementation evidence and technical documentation." data-fa="پیکربندی محیط مجازی‌سازی با استفاده از ESXi و vCenter همراه با شواهد پیاده‌سازی و مستندات فنی.">Configured a virtualisation environment using ESXi and vCenter, with implementation evidence and technical documentation.</p><a href="https://github.com/adabicybernet-cloud/VMware-vSphere-ESXi-vCenter-Lab/blob/main/VMware-vSphere-ESXi-vCenter-Virtualisation-Portfolio.pdf" target="_blank" rel="noopener" data-en="View project documentation ↗" data-fa="مشاهده مستندات پروژه ↗">View project documentation ↗</a></article>
       </div>
     </section>
+    <section class="section access-section" id="secure-access">
+  <div class="section-heading">
+    <p class="eyebrow">RESTRICTED DOCUMENTS</p>
+    <h2>Secure Document Access</h2>
+    <p class="section-intro">
+      Approved visitors can sign in using their verified email address
+      to access their authorised documents.
+    </p>
+  </div>
+
+  <div class="docs-panel">
+    <form id="secure-access-form">
+      <label for="secure-email">Email address</label>
+      <input
+        type="email"
+        id="secure-email"
+        required
+        autocomplete="email"
+        placeholder="Enter your request email address"
+      >
+
+      <label for="secure-document">Select approved document</label>
+      <select id="secure-document" required>
+        <option value="Penetration Testing Portfolio">
+          Penetration Testing Portfolio
+        </option>
+        <option value="CV">CV</option>
+      </select>
+
+      <button type="submit">Send verification link</button>
+    </form>
+
+    <p id="secure-access-message" aria-live="polite"></p>
+
+    <button type="button" id="secure-download-button" hidden>
+      Download approved document
+    </button>
+  </div>
+</section>
 
     <section class="section docs-section" id="documentation">
       <div class="section-heading">
