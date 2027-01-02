@@ -209,31 +209,68 @@
             Request access ↗
           </summary>
 
+          <!-- Corrected document access request form -->
           <form id="goodcorp-access-form">
 
-            <label data-en="Select document" data-fa="انتخاب سند">
-              Select document
-            </label>
+            <div style="margin-bottom:15px;">
+              <label for="document-requested" data-en="Select document" data-fa="انتخاب سند" style="display:block;">
+                Select document
+              </label>
 
-            <select name="document_requested" required>
-              <option value="Penetration Testing Portfolio">
-                Penetration Testing Portfolio
-              </option>
-              <option value="CV">CV</option>
-            </select>
+              <select
+                id="document-requested"
+                name="document_requested"
+                required
+                style="display:block; width:100%; box-sizing:border-box; margin-top:6px;">
+                <option value="Penetration Testing Portfolio">
+                  Penetration Testing Portfolio
+                </option>
+                <option value="CV">CV</option>
+              </select>
+            </div>
 
-            <label data-en="Full name" data-fa="نام کامل">Full name</label>
-            <input type="text" name="full_name" required autocomplete="name">
+            <div style="margin-bottom:15px;">
+              <label for="full-name" data-en="Full name" data-fa="نام کامل" style="display:block;">
+                Full name
+              </label>
 
-            <label data-en="Email address" data-fa="آدرس ایمیل">Email address</label>
-            <input type="email" name="email" required autocomplete="email">
+              <input
+                type="text"
+                id="full-name"
+                name="full_name"
+                required
+                autocomplete="name"
+                style="display:block; width:100%; box-sizing:border-box; margin-top:6px;">
+            </div>
 
-            <label data-en="Why do you need access?" data-fa="دلیل درخواست دسترسی">
-              Why do you need access?
-            </label>
-            <textarea name="reason" required></textarea>
+            <div style="margin-bottom:15px;">
+              <label for="email-address" data-en="Email address" data-fa="آدرس ایمیل" style="display:block;">
+                Email address
+              </label>
 
-            <button type="submit"
+              <input
+                type="email"
+                id="email-address"
+                name="email"
+                required
+                autocomplete="email"
+                style="display:block; width:100%; box-sizing:border-box; margin-top:6px;">
+            </div>
+
+            <div style="margin-bottom:15px;">
+              <label for="request-reason" data-en="Why do you need access?" data-fa="دلیل درخواست دسترسی" style="display:block;">
+                Why do you need access?
+              </label>
+
+              <textarea
+                id="request-reason"
+                name="reason"
+                required
+                style="display:block; width:100%; box-sizing:border-box; margin-top:6px;"></textarea>
+            </div>
+
+            <button
+              type="submit"
               data-en="Submit request"
               data-fa="ارسال درخواست">
               Submit request
