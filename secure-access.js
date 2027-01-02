@@ -2,7 +2,7 @@
 (() => {
   const SUPABASE_URL = "https://grhulfqbtlcjrtamlqbi.supabase.co";
 
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_i4RReDQnK_ZDQ8KEStjabA_wQNypJtn";
+  const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE";
 
   const client = window.supabase.createClient(
     SUPABASE_URL,
@@ -13,7 +13,8 @@
   const message = document.getElementById("secure-access-message");
   const downloadButton = document.getElementById("secure-download-button");
 
-  const storageKey = "pending_secure_document";
+  const documentKey = "pending_secure_document";
+  const emailKey = "pending_secure_email";
 
   if (!form || !message || !downloadButton) return;
 
@@ -37,25 +38,40 @@
 
     if (!data || !data.success || !data.download_url) {
       throw new Error(
-        data?.error || "No approved request found for this document."
+        data?.error || "No approved request found."
       );
     }
 
-    return true;
+    return data;
   }
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const email = document.getElementById("secure-email").value.trim();
+    const email = document
+      .getElementById("secure-email")
+      .value.trim()
+      .toLowerCase();
+
     const documentRequested =
       document.getElementById("secure-document").value;
 
     try {
       downloadButton.hidden = true;
-      showMessage("Sending verification email...");
+      showMessage("Signing out previous session...");
 
-      localStorage.setItem(storageKey, documentRequested);
+      // Remove any previous visitor's authenticated session.
+      const { error: signOutError } = await client.auth.signOut();
+
+      if (signOutError) throw signOutError;
+
+      localStorage.removeItem(documentKey);
+      localStorage.removeItem(emailKey);
+
+      localStorage.setItem(documentKey, documentRequested);
+      localStorage.setItem(emailKey, email);
+
+      showMessage("Sending verification email...");
 
       const { error } = await client.auth.signInWithOtp({
         email,
@@ -72,6 +88,7 @@
 
     } catch (error) {
       console.error("Authentication error:", error);
+      downloadButton.hidden = true;
       showMessage(error.message || "Unable to send verification email.");
     }
   });
@@ -84,9 +101,26 @@
 
       if (error) throw error;
 
-      const documentRequested = localStorage.getItem(storageKey);
+      const expectedEmail = (
+        localStorage.getItem(emailKey) || ""
+      ).toLowerCase();
 
-      if (!data.session || !documentRequested) {
+      const documentRequested =
+        localStorage.getItem(documentKey);
+
+      if (!data.session || !expectedEmail || !documentRequested) {
+        return;
+      }
+
+      const actualEmail = (
+        data.session.user.email || ""
+      ).toLowerCase();
+
+      if (actualEmail !== expectedEmail) {
+        await client.auth.signOut();
+        showMessage(
+          "The signed-in email does not match the email used for this request."
+        );
         return;
       }
 
@@ -95,6 +129,7 @@
       await checkApproval(documentRequested);
 
       downloadButton.hidden = false;
+
       showMessage(
         "Your email is verified and your document access is approved."
       );
@@ -102,8 +137,9 @@
     } catch (error) {
       console.error("Approval check:", error);
       downloadButton.hidden = true;
+
       showMessage(
-        "No approved access was found for this document. Please contact the administrator if you believe this is incorrect."
+        "No approved access was found for this email and document."
       );
     }
   }
@@ -112,38 +148,34 @@
     try {
       downloadButton.disabled = true;
       downloadButton.hidden = true;
+
+      const expectedEmail = (
+        localStorage.getItem(emailKey) || ""
+      ).toLowerCase();
+
+      const { data: sessionData } =
+        await client.auth.getSession();
+
+      const actualEmail = (
+        sessionData.session?.user?.email || ""
+      ).toLowerCase();
+
+      if (!expectedEmail || actualEmail !== expectedEmail) {
+        throw new Error("Please sign in with the email used for your request.");
+      }
+
       showMessage("Checking your approval...");
 
-      const documentRequested = localStorage.getItem(storageKey);
+      const documentRequested =
+        localStorage.getItem(documentKey);
 
-      if (!documentRequested) {
-        throw new Error("Please request a verification link first.");
-      }
+      const result = await checkApproval(documentRequested);
 
-      const { data, error } = await client.functions.invoke(
-        "secure-document-download",
-        {
-          body: {
-            document_requested: documentRequested
-          }
-        }
-      );
-
-      if (error) throw error;
-
-      if (!data || !data.success || !data.download_url) {
-        throw new Error(
-          data?.error || "Download link unavailable."
-        );
-      }
-
-      window.location.assign(data.download_url);
+      window.location.assign(result.download_url);
 
     } catch (error) {
       console.error("Secure download error:", error);
-      showMessage(
-        error.message || "Unable to access this document. Please try again."
-      );
+      showMessage(error.message || "Unable to access this document.");
       downloadButton.hidden = true;
 
     } finally {
