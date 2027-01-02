@@ -116,8 +116,14 @@
   </summary>
 
   <form id="goodcorp-access-form">
-    <input type="hidden" name="document_requested"
-           value="Penetration Testing Portfolio">
+    <label>Select document</label>
+<select name="document_requested" required>
+  <option value="Penetration Testing Portfolio">
+    Penetration Testing Portfolio
+  </option>
+  <option value="CV">CV</option>
+</select>
+           
 
     <label data-en="Full name" data-fa="نام کامل">Full name</label>
     <input type="text" name="full_name" required>
