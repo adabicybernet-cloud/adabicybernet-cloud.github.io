@@ -50,7 +50,7 @@
 
     } catch (error) {
       console.error("Authentication error:", error);
-      showMessage("Unable to send verification email. Please try again.");
+      showMessage(error.message || "Unable to send verification email.");
     }
   });
 
