@@ -20,8 +20,48 @@
 
   downloadButton.hidden = true;
 
+  let expiryTimer = null;
+  let accessExpiresAt = null;
+
   function showMessage(text) {
     message.textContent = text;
+  }
+
+  function stopExpiryTimer() {
+    if (expiryTimer !== null) {
+      clearInterval(expiryTimer);
+      expiryTimer = null;
+    }
+  }
+
+  function startExpiryTimer(expiryTime) {
+    stopExpiryTimer();
+
+    accessExpiresAt = new Date(expiryTime).getTime();
+
+    function updateCountdown() {
+      const remaining = accessExpiresAt - Date.now();
+
+      if (remaining <= 0) {
+        stopExpiryTimer();
+        downloadButton.hidden = true;
+        showMessage(
+          "Your 10-minute document access period has expired. Please contact the administrator."
+        );
+        return;
+      }
+
+      const seconds = Math.ceil(remaining / 1000);
+      const minutes = Math.floor(seconds / 60);
+      const remainingSeconds = seconds % 60;
+
+      showMessage(
+        `Access approved. Time remaining: ${minutes}:${String(remainingSeconds).padStart(2, "0")}`
+      );
+    }
+
+    updateCountdown();
+    expiryTimer = setInterval(updateCountdown, 1000);
   }
 
   async function checkApproval(documentRequested) {
@@ -36,9 +76,14 @@
 
     if (error) throw error;
 
-    if (!data || !data.success || !data.download_url) {
+    if (
+      !data ||
+      !data.success ||
+      !data.download_url ||
+      !data.access_expires_at
+    ) {
       throw new Error(
-        data?.error || "No approved request found."
+        data?.error || "No approved access found."
       );
     }
 
@@ -58,10 +103,12 @@
 
     try {
       downloadButton.hidden = true;
+      stopExpiryTimer();
+
       showMessage("Signing out previous session...");
 
-      // Remove any previous visitor's authenticated session.
-      const { error: signOutError } = await client.auth.signOut();
+      const { error: signOutError } =
+        await client.auth.signOut();
 
       if (signOutError) throw signOutError;
 
@@ -89,12 +136,15 @@
     } catch (error) {
       console.error("Authentication error:", error);
       downloadButton.hidden = true;
-      showMessage(error.message || "Unable to send verification email.");
+      showMessage(
+        error.message || "Unable to send verification email."
+      );
     }
   });
 
   async function checkSession() {
     downloadButton.hidden = true;
+    stopExpiryTimer();
 
     try {
       const { data, error } = await client.auth.getSession();
@@ -119,26 +169,23 @@
       if (actualEmail !== expectedEmail) {
         await client.auth.signOut();
         showMessage(
-          "The signed-in email does not match the email used for this request."
+          "The signed-in email does not match your request email."
         );
         return;
       }
 
       showMessage("Checking your document approval...");
 
-      await checkApproval(documentRequested);
+      const result = await checkApproval(documentRequested);
 
       downloadButton.hidden = false;
-
-      showMessage(
-        "Your email is verified and your document access is approved."
-      );
+      startExpiryTimer(result.access_expires_at);
 
     } catch (error) {
       console.error("Approval check:", error);
       downloadButton.hidden = true;
-
       showMessage(
+        error.message ||
         "No approved access was found for this email and document."
       );
     }
@@ -161,22 +208,32 @@
       ).toLowerCase();
 
       if (!expectedEmail || actualEmail !== expectedEmail) {
-        throw new Error("Please sign in with the email used for your request.");
+        throw new Error(
+          "Please sign in using the email address used for your request."
+        );
       }
-
-      showMessage("Checking your approval...");
 
       const documentRequested =
         localStorage.getItem(documentKey);
 
+      if (!documentRequested) {
+        throw new Error("Please request access again.");
+      }
+
+      showMessage("Checking your approval...");
+
       const result = await checkApproval(documentRequested);
+
+      startExpiryTimer(result.access_expires_at);
 
       window.location.assign(result.download_url);
 
     } catch (error) {
       console.error("Secure download error:", error);
-      showMessage(error.message || "Unable to access this document.");
       downloadButton.hidden = true;
+      showMessage(
+        error.message || "Unable to access this document."
+      );
 
     } finally {
       downloadButton.disabled = false;
