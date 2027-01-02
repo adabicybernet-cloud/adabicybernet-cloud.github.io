@@ -2,7 +2,7 @@
 (() => {
   const SUPABASE_URL = "https://grhulfqbtlcjrtamlqbi.supabase.co";
 
-  const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_i4RReDQnK_ZDQ8KEStjabA_wQNypJtn";
 
   const client = window.supabase.createClient(
     SUPABASE_URL,
